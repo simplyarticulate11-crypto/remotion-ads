@@ -1,0 +1,345 @@
+[
+ {
+  "text": "You're",
+  "startMs": 80,
+  "endMs": 400,
+  "timestampMs": 80,
+  "confidence": 1
+ },
+ {
+  "text": "losing",
+  "startMs": 400,
+  "endMs": 680,
+  "timestampMs": 400,
+  "confidence": 1
+ },
+ {
+  "text": "people",
+  "startMs": 680,
+  "endMs": 840,
+  "timestampMs": 680,
+  "confidence": 1
+ },
+ {
+  "text": "in",
+  "startMs": 840,
+  "endMs": 960,
+  "timestampMs": 840,
+  "confidence": 1
+ },
+ {
+  "text": "the",
+  "startMs": 960,
+  "endMs": 1280,
+  "timestampMs": 960,
+  "confidence": 1
+ },
+ {
+  "text": "first",
+  "startMs": 1280,
+  "endMs": 1520,
+  "timestampMs": 1280,
+  "confidence": 1
+ },
+ {
+  "text": "five",
+  "startMs": 1520,
+  "endMs": 1920,
+  "timestampMs": 1520,
+  "confidence": 1
+ },
+ {
+  "text": "seconds.",
+  "startMs": 1920,
+  "endMs": 2640,
+  "timestampMs": 1920,
+  "confidence": 1
+ },
+ {
+  "text": "Here's",
+  "startMs": 2640,
+  "endMs": 2880,
+  "timestampMs": 2640,
+  "confidence": 1
+ },
+ {
+  "text": "the",
+  "startMs": 2880,
+  "endMs": 3120,
+  "timestampMs": 2880,
+  "confidence": 1
+ },
+ {
+  "text": "fix.",
+  "startMs": 3120,
+  "endMs": 3680,
+  "timestampMs": 3120,
+  "confidence": 1
+ },
+ {
+  "text": "Answer",
+  "startMs": 3680,
+  "endMs": 4080,
+  "timestampMs": 3680,
+  "confidence": 1
+ },
+ {
+  "text": "first.",
+  "startMs": 4080,
+  "endMs": 4800,
+  "timestampMs": 4080,
+  "confidence": 1
+ },
+ {
+  "text": "Say",
+  "startMs": 4800,
+  "endMs": 4960,
+  "timestampMs": 4800,
+  "confidence": 1
+ },
+ {
+  "text": "your",
+  "startMs": 4960,
+  "endMs": 5240,
+  "timestampMs": 4960,
+  "confidence": 1
+ },
+ {
+  "text": "point",
+  "startMs": 5240,
+  "endMs": 5440,
+  "timestampMs": 5240,
+  "confidence": 1
+ },
+ {
+  "text": "in",
+  "startMs": 5440,
+  "endMs": 5760,
+  "timestampMs": 5440,
+  "confidence": 1
+ },
+ {
+  "text": "one",
+  "startMs": 5760,
+  "endMs": 5920,
+  "timestampMs": 5760,
+  "confidence": 1
+ },
+ {
+  "text": "sentence.",
+  "startMs": 5920,
+  "endMs": 6820,
+  "timestampMs": 5920,
+  "confidence": 1
+ },
+ {
+  "text": "Then,",
+  "startMs": 6840,
+  "endMs": 7280,
+  "timestampMs": 6840,
+  "confidence": 1
+ },
+ {
+  "text": "one",
+  "startMs": 7280,
+  "endMs": 7440,
+  "timestampMs": 7280,
+  "confidence": 1
+ },
+ {
+  "text": "example.",
+  "startMs": 7440,
+  "endMs": 8080,
+  "timestampMs": 7440,
+  "confidence": 1
+ },
+ {
+  "text": "Just",
+  "startMs": 8080,
+  "endMs": 8400,
+  "timestampMs": 8080,
+  "confidence": 1
+ },
+ {
+  "text": "one.",
+  "startMs": 8400,
+  "endMs": 8960,
+  "timestampMs": 8400,
+  "confidence": 1
+ },
+ {
+  "text": "Then",
+  "startMs": 8960,
+  "endMs": 9280,
+  "timestampMs": 8960,
+  "confidence": 1
+ },
+ {
+  "text": "land",
+  "startMs": 9280,
+  "endMs": 9600,
+  "timestampMs": 9280,
+  "confidence": 1
+ },
+ {
+  "text": "it.",
+  "startMs": 9600,
+  "endMs": 10000,
+  "timestampMs": 9600,
+  "confidence": 1
+ },
+ {
+  "text": "Tell",
+  "startMs": 10000,
+  "endMs": 10280,
+  "timestampMs": 10000,
+  "confidence": 1
+ },
+ {
+  "text": "them",
+  "startMs": 10280,
+  "endMs": 10480,
+  "timestampMs": 10280,
+  "confidence": 1
+ },
+ {
+  "text": "why",
+  "startMs": 10480,
+  "endMs": 10640,
+  "timestampMs": 10480,
+  "confidence": 1
+ },
+ {
+  "text": "it",
+  "startMs": 10640,
+  "endMs": 10800,
+  "timestampMs": 10640,
+  "confidence": 1
+ },
+ {
+  "text": "matters.",
+  "startMs": 10800,
+  "endMs": 11600,
+  "timestampMs": 10800,
+  "confidence": 1
+ },
+ {
+  "text": "Answer.",
+  "startMs": 11600,
+  "endMs": 12440,
+  "timestampMs": 11600,
+  "confidence": 1
+ },
+ {
+  "text": "Example.",
+  "startMs": 12440,
+  "endMs": 13080,
+  "timestampMs": 12440,
+  "confidence": 1
+ },
+ {
+  "text": "Takeaway.",
+  "startMs": 13080,
+  "endMs": 13760,
+  "timestampMs": 13080,
+  "confidence": 1
+ },
+ {
+  "text": "That's",
+  "startMs": 13760,
+  "endMs": 14000,
+  "timestampMs": 13760,
+  "confidence": 1
+ },
+ {
+  "text": "it.",
+  "startMs": 14000,
+  "endMs": 14480,
+  "timestampMs": 14000,
+  "confidence": 1
+ },
+ {
+  "text": "Practice",
+  "startMs": 14480,
+  "endMs": 14800,
+  "timestampMs": 14480,
+  "confidence": 1
+ },
+ {
+  "text": "it",
+  "startMs": 14800,
+  "endMs": 14960,
+  "timestampMs": 14800,
+  "confidence": 1
+ },
+ {
+  "text": "free,",
+  "startMs": 14960,
+  "endMs": 15440,
+  "timestampMs": 14960,
+  "confidence": 1
+ },
+ {
+  "text": "one",
+  "startMs": 15440,
+  "endMs": 15600,
+  "timestampMs": 15440,
+  "confidence": 1
+ },
+ {
+  "text": "minute",
+  "startMs": 15600,
+  "endMs": 15800,
+  "timestampMs": 15600,
+  "confidence": 1
+ },
+ {
+  "text": "a",
+  "startMs": 15800,
+  "endMs": 15920,
+  "timestampMs": 15800,
+  "confidence": 1
+ },
+ {
+  "text": "day,",
+  "startMs": 15920,
+  "endMs": 16400,
+  "timestampMs": 15920,
+  "confidence": 1
+ },
+ {
+  "text": "on",
+  "startMs": 16400,
+  "endMs": 16640,
+  "timestampMs": 16400,
+  "confidence": 1
+ },
+ {
+  "text": "SimplyArticulate.",
+  "startMs": 16640,
+  "endMs": 17540,
+  "timestampMs": 16640,
+  "confidence": 1
+ },
+ {
+  "text": "Link",
+  "startMs": 17680,
+  "endMs": 17840,
+  "timestampMs": 17680,
+  "confidence": 1
+ },
+ {
+  "text": "in",
+  "startMs": 17840,
+  "endMs": 18080,
+  "timestampMs": 17840,
+  "confidence": 1
+ },
+ {
+  "text": "bio.",
+  "startMs": 18080,
+  "endMs": 18600,
+  "timestampMs": 18080,
+  "confidence": 1
+ }
+]

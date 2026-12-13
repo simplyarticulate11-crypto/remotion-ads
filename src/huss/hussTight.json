@@ -1,0 +1,337 @@
+{
+ "words": [
+  {
+   "text": "In",
+   "startMs": 31,
+   "endMs": 215
+  },
+  {
+   "text": "this",
+   "startMs": 215,
+   "endMs": 338
+  },
+  {
+   "text": "town,",
+   "startMs": 338,
+   "endMs": 954
+  },
+  {
+   "text": "everybody",
+   "startMs": 954,
+   "endMs": 1323
+  },
+  {
+   "text": "says",
+   "startMs": 1323,
+   "endMs": 1569
+  },
+  {
+   "text": "\"um\"...",
+   "startMs": 1569,
+   "endMs": 2308
+  },
+  {
+   "text": "except",
+   "startMs": 2308,
+   "endMs": 2615
+  },
+  {
+   "text": "me.",
+   "startMs": 2615,
+   "endMs": 3015
+  },
+  {
+   "text": "HUSS!",
+   "startMs": 3015,
+   "endMs": 3409
+  },
+  {
+   "text": "HUSS!",
+   "startMs": 3409,
+   "endMs": 3994
+  },
+  {
+   "text": "HUSS!",
+   "startMs": 3994,
+   "endMs": 4640
+  },
+  {
+   "text": "Every",
+   "startMs": 4640,
+   "endMs": 5009
+  },
+  {
+   "text": "single",
+   "startMs": 5009,
+   "endMs": 5255
+  },
+  {
+   "text": "meeting,",
+   "startMs": 5255,
+   "endMs": 5809
+  },
+  {
+   "text": "somebody",
+   "startMs": 5809,
+   "endMs": 6178
+  },
+  {
+   "text": "rambles.",
+   "startMs": 6178,
+   "endMs": 6825
+  },
+  {
+   "text": "Like,",
+   "startMs": 6825,
+   "endMs": 7255
+  },
+  {
+   "text": "like,",
+   "startMs": 7255,
+   "endMs": 7625
+  },
+  {
+   "text": "like.",
+   "startMs": 7625,
+   "endMs": 8209
+  },
+  {
+   "text": "Nobody",
+   "startMs": 8209,
+   "endMs": 8578
+  },
+  {
+   "text": "practices",
+   "startMs": 8578,
+   "endMs": 8948
+  },
+  {
+   "text": "speaking.",
+   "startMs": 8948,
+   "endMs": 9625
+  },
+  {
+   "text": "Not",
+   "startMs": 9625,
+   "endMs": 9717
+  },
+  {
+   "text": "even",
+   "startMs": 9717,
+   "endMs": 9963
+  },
+  {
+   "text": "one",
+   "startMs": 9963,
+   "endMs": 10148
+  },
+  {
+   "text": "minute.",
+   "startMs": 10148,
+   "endMs": 10763
+  },
+  {
+   "text": "Except",
+   "startMs": 10763,
+   "endMs": 11071
+  },
+  {
+   "text": "me.",
+   "startMs": 11071,
+   "endMs": 11502
+  },
+  {
+   "text": "I",
+   "startMs": 11502,
+   "endMs": 11573
+  },
+  {
+   "text": "spin",
+   "startMs": 11573,
+   "endMs": 11727
+  },
+  {
+   "text": "a",
+   "startMs": 11727,
+   "endMs": 11819
+  },
+  {
+   "text": "topic.",
+   "startMs": 11819,
+   "endMs": 12373
+  },
+  {
+   "text": "I",
+   "startMs": 12373,
+   "endMs": 12465
+  },
+  {
+   "text": "talk",
+   "startMs": 12465,
+   "endMs": 12681
+  },
+  {
+   "text": "for",
+   "startMs": 12681,
+   "endMs": 12865
+  },
+  {
+   "text": "sixty",
+   "startMs": 12865,
+   "endMs": 13081
+  },
+  {
+   "text": "seconds.",
+   "startMs": 13081,
+   "endMs": 13696
+  },
+  {
+   "text": "I",
+   "startMs": 13696,
+   "endMs": 13850
+  },
+  {
+   "text": "fix",
+   "startMs": 13850,
+   "endMs": 14127
+  },
+  {
+   "text": "one",
+   "startMs": 14127,
+   "endMs": 14373
+  },
+  {
+   "text": "thing.",
+   "startMs": 14373,
+   "endMs": 14865
+  },
+  {
+   "text": "HUSS!",
+   "startMs": 14865,
+   "endMs": 15259
+  },
+  {
+   "text": "HUSS!",
+   "startMs": 15259,
+   "endMs": 15752
+  },
+  {
+   "text": "HUSS!",
+   "startMs": 15752,
+   "endMs": 16244
+  },
+  {
+   "text": "SimplyArticulate.",
+   "startMs": 16244,
+   "endMs": 16970
+  },
+  {
+   "text": "Link",
+   "startMs": 16970,
+   "endMs": 17124
+  },
+  {
+   "text": "in",
+   "startMs": 17124,
+   "endMs": 17216
+  },
+  {
+   "text": "bio.",
+   "startMs": 17216,
+   "endMs": 17647
+  }
+ ],
+ "phrases": [
+  {
+   "scene": "town",
+   "start": 0.0,
+   "end": 2.9384615384615382
+  },
+  {
+   "scene": "huss",
+   "start": 2.9846153846153842,
+   "end": 3.3323076923076926
+  },
+  {
+   "scene": "huss",
+   "start": 3.3784615384615377,
+   "end": 3.9169230769230765
+  },
+  {
+   "scene": "huss",
+   "start": 3.9630769230769225,
+   "end": 4.563076923076922
+  },
+  {
+   "scene": "meeting",
+   "start": 4.609230769230768,
+   "end": 6.747692307692308
+  },
+  {
+   "scene": "like",
+   "start": 6.793846153846154,
+   "end": 7.178461538461539
+  },
+  {
+   "scene": "like",
+   "start": 7.224615384615385,
+   "end": 7.547692307692309
+  },
+  {
+   "scene": "like",
+   "start": 7.593846153846155,
+   "end": 8.132307692307693
+  },
+  {
+   "scene": "alone",
+   "start": 8.178461538461539,
+   "end": 9.547692307692309
+  },
+  {
+   "scene": "alone",
+   "start": 9.593846153846155,
+   "end": 10.686153846153845
+  },
+  {
+   "scene": "me",
+   "start": 10.732307692307693,
+   "end": 11.424615384615382
+  },
+  {
+   "scene": "room",
+   "start": 11.47076923076923,
+   "end": 12.296153846153842
+  },
+  {
+   "scene": "room",
+   "start": 12.34230769230769,
+   "end": 13.619230769230763
+  },
+  {
+   "scene": "room",
+   "start": 13.66538461538461,
+   "end": 14.788461538461531
+  },
+  {
+   "scene": "huss",
+   "start": 14.834615384615379,
+   "end": 15.182307692307685
+  },
+  {
+   "scene": "huss",
+   "start": 15.22846153846153,
+   "end": 15.674615384615372
+  },
+  {
+   "scene": "huss",
+   "start": 15.72076923076922,
+   "end": 16.166923076923066
+  },
+  {
+   "scene": "end",
+   "start": 16.213076923076912,
+   "end": 17.693076923076905
+  }
+ ],
+ "total": 17.73923076923075
+}
