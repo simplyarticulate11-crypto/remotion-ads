@@ -1,0 +1,24 @@
+{
+  "name": "remotion-ads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Programmatic video ads built with Remotion",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render AdSquare out/ad-square.mp4",
+    "render:vertical": "remotion render AdVertical out/ad-vertical.mp4",
+    "render:all": "npm run render && npm run render:vertical",
+    "still": "remotion still AdSquare out/thumbnail.png --frame=45",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
