@@ -7,6 +7,7 @@ import {HUSS_FPS, HussVideo, hussDefaults, hussDuration} from './huss/HussVideo'
 import {HussReal} from './huss/HussReal';
 import {HUSS_FAST_DURATION, HussRealFast} from './huss/HussRealFast';
 import {HUSS_TURBO_DURATION, HussRealTurbo} from './huss/HussRealTurbo';
+import {AnswerFirst, EDU_FPS, answerFirstDuration} from './edu/AnswerFirst';
 import {DAILY_FPS, DailyDebate, dailyDebateDefaults, dailyDuration} from './daily/DailyDebate';
 
 export const RemotionRoot: React.FC = () => {
@@ -67,6 +68,10 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           defaultProps={{withMusic: false}}
         />
+      </Folder>
+      <Folder name="Edu">
+        <Composition id="Edu-AnswerFirst" component={AnswerFirst} durationInFrames={answerFirstDuration} fps={EDU_FPS} width={1080} height={1920} defaultProps={{withMusic: true}} />
+        <Composition id="Edu-AnswerFirst-VoiceOnly" component={AnswerFirst} durationInFrames={answerFirstDuration} fps={EDU_FPS} width={1080} height={1920} defaultProps={{withMusic: false}} />
       </Folder>
       <Folder name="Daily">
         <Composition
