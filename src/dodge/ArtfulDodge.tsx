@@ -49,7 +49,7 @@ const Podium: React.FC<{color: string; scale?: number; tag?: string}> = ({color,
   </div>
 );
 
-const QCard: React.FC<{text: string; color?: string; style?: React.CSSProperties; size?: number}> = ({text, color = colors.speak, style, size = 64}) => (
+const QCard: React.FC<{text: string; color?: string; style?: React.CSSProperties; size?: number}> = ({text, color = colors.cyan, style, size = 64}) => (
   <div style={{background: color, borderRadius: 36, padding: '30px 46px', ...style}}>
     <div style={{...big(size, colors.bg), letterSpacing: -1}}>{text}</div>
   </div>
@@ -65,7 +65,7 @@ const Dodge: React.FC<ShotProps> = ({f}) => {
   const lean = interpolate(f, [10, 18, 34, 44], [0, -1, -1, 0], clamp);
   return (
     <AbsoluteFill style={center}>
-      <div style={{...big(150, colors.speak), marginBottom: 80, transform: `scale(${pop(f, 0, 8)})`}}>THE DODGE</div>
+      <div style={{...big(150, colors.cyan), marginBottom: 80, transform: `scale(${pop(f, 0, 8)})`}}>THE DODGE</div>
       <div style={{position: 'relative', width: 900, height: 520, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}>
         <div style={{transform: `translateX(${lean * 230}px) rotate(${lean * 14}deg)`}}>
           <Podium color={colors.blueText} scale={1.3} />
@@ -84,7 +84,7 @@ const NeverNotice: React.FC<ShotProps> = ({f}) => (
         const s = pop(f, 2 + i * 2, 9);
         return (
           <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-            <div style={{...big(56, colors.reward), transform: `scale(${s})`, marginBottom: 10}}>👍</div>
+            <div style={{...big(56, colors.reward), transform: `scale(${s})`, marginBottom: 10}}>✓</div>
             <Person color={colors.blueText} scale={0.9} />
           </div>
         );
@@ -144,7 +144,7 @@ const Missed: React.FC<ShotProps> = ({f}) => {
           </div>
         ))}
       </div>
-      <div style={{...big(190, colors.bg), background: colors.speak, padding: '20px 50px', borderRadius: 30, transform: `scale(${s}) rotate(${interpolate(s, [0, 1], [10, -3])}deg)`}}>MISSED IT</div>
+      <div style={{...big(190, colors.bg), background: colors.cyan, padding: '20px 50px', borderRadius: 30, transform: `scale(${s}) rotate(${interpolate(s, [0, 1], [10, -3])}deg)`}}>MISSED IT</div>
     </AbsoluteFill>
   );
 };
@@ -165,12 +165,12 @@ const Ratings: React.FC<ShotProps> = ({f}) => {
             {[0, 1, 2, 3, 4].map((i) => {
               const on = i < 4;
               const s = pop(f, r.d + 4 + i * 3, 9);
-              return <div key={i} style={{...big(92, on ? colors.speak : colors.surface2), transform: `scale(${s})`}}>★</div>;
+              return <div key={i} style={{...big(92, on ? colors.cyan : colors.surface2), transform: `scale(${s})`}}>★</div>;
             })}
           </div>
         </div>
       ))}
-      <div style={{...big(120, colors.speak), marginTop: 30, transform: `scale(${pop(f, 64, 8)})`}}>= SAME</div>
+      <div style={{...big(120, colors.cyan), marginTop: 30, transform: `scale(${pop(f, 64, 8)})`}}>= SAME</div>
     </AbsoluteFill>
   );
 };
@@ -184,7 +184,7 @@ const OnScreen: React.FC<ShotProps> = ({f}) => {
         <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center', gap: 120}}>
           <Podium color={colors.blueText} scale={0.9} />
         </div>
-        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 150, background: colors.speak, display: 'flex', alignItems: 'center', paddingLeft: 40, transform: `translateY(${interpolate(banner, [0, 1], [160, 0])}px)`}}>
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 150, background: colors.cyan, display: 'flex', alignItems: 'center', paddingLeft: 40, transform: `translateY(${interpolate(banner, [0, 1], [160, 0])}px)`}}>
           <div style={{...big(52, colors.bg), letterSpacing: -1, textAlign: 'left'}}>Q: Your plan for health care?</div>
         </div>
         <div style={{position: 'absolute', top: 28, left: 30, ...label(36, colors.danger), fontWeight: 900}}>● LIVE</div>
@@ -229,7 +229,7 @@ const Defense: React.FC<ShotProps> = ({f}) => {
     <AbsoluteFill style={center}>
       <svg width={420} height={480} viewBox="0 0 100 115" style={{transform: `scale(${s}) rotate(${interpolate(s, [0, 1], [-20, 0])}deg)`}}>
         <path d="M50 4 L92 18 V54 C92 82 72 102 50 111 C28 102 8 82 8 54 V18 Z" fill={colors.bg} />
-        <path d="M32 58 L45 71 L70 44" stroke={colors.speak} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round"
+        <path d="M32 58 L45 71 L70 44" stroke={colors.cyan} strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round"
           strokeDasharray={70} strokeDashoffset={interpolate(f, [8, 20], [70, 0], clamp)} />
       </svg>
       <div style={{...big(130, colors.bg), marginTop: 40, opacity: pop(f, 6)}}>YOUR DEFENSE</div>
@@ -260,7 +260,7 @@ const DidThey: React.FC<ShotProps> = ({f}) => {
   return (
     <AbsoluteFill style={center}>
       <div style={{...big(120), transform: `scale(${pop(f)})`}}>Did they</div>
-      <div style={{...big(150, colors.speak), transform: `scale(${pop(f, 4)})`}}>actually</div>
+      <div style={{...big(150, colors.cyan), transform: `scale(${pop(f, 4)})`}}>actually</div>
       <div style={{...big(120), transform: `scale(${pop(f, 8)})`}}>answer it?</div>
       <div style={{display: 'flex', gap: 60, marginTop: 70}}>
         <div style={{width: 200, height: 200, borderRadius: 50, background: colors.surface2, display: 'flex', justifyContent: 'center', alignItems: 'center', opacity: 0.6}}>
@@ -293,7 +293,7 @@ const YourTurn: React.FC<ShotProps> = ({f}) => {
 // 14. "Answer first. Then make your point."
 const AnswerThenPoint: React.FC<ShotProps> = ({f}) => {
   const items = [
-    {t: 'Answer it', c: colors.speak, d: 0},
+    {t: 'Answer it', c: colors.cyan, d: 0},
     {t: 'Then your point', c: colors.reward, d: 34},
   ];
   return (
@@ -379,7 +379,7 @@ const BottomCaption: React.FC = () => {
   const s = spring({frame: local, fps: DODGE_FPS, config: {damping: 9, mass: 0.5}});
   return (
     <div style={{position: 'absolute', left: 80, right: 160, top: 1330, textAlign: 'center', fontFamily: fonts.sans, fontWeight: 900, fontSize: 104,
-      color: KEY_WORDS.test(c.text) ? colors.speak : '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.35)',
+      color: KEY_WORDS.test(c.text) ? colors.cyan : '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 rgba(0,0,0,0.35)',
       transform: `scale(${interpolate(s, [0, 1], [0.6, 1])})`}}>
       {c.text.replace(/[,.:]+$/, '')}
     </div>
@@ -388,7 +388,7 @@ const BottomCaption: React.FC = () => {
 
 const Progress: React.FC = () => {
   const frame = useCurrentFrame();
-  return <div style={{position: 'absolute', left: 0, top: 0, height: 12, width: `${(frame / dodgeDuration) * 100}%`, background: colors.speak}} />;
+  return <div style={{position: 'absolute', left: 0, top: 0, height: 12, width: `${(frame / dodgeDuration) * 100}%`, background: colors.cyan}} />;
 };
 
 export const ArtfulDodge: React.FC<{withMusic: boolean}> = ({withMusic}) => {
