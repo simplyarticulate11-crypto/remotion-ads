@@ -25,3 +25,6 @@ npx remotion render AdSquare out/spring-sale.mp4 \
 
 Note: Remotion downloads its own headless Chrome on first render. If that's blocked, pass `--browser-executable=/path/to/chrome`.
 Remotion is free for individuals and companies of up to 3 people; larger companies need a license (see remotion.dev/license).
+
+## Claude Code skills
+Remotion's official agent skills (from `remotion-dev/skills`) are committed in `.agents/skills/`, linked into `.claude/skills/` for Claude Code. Open Claude Code in this folder and use `/remotion-best-practices`, `/remotion-captions`, `/remotion-render`, etc. To update them, run `npx remotion skills add` again (or `/remotion-upgrade`).
