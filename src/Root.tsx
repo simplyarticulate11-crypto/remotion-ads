@@ -4,7 +4,7 @@ import {Ad, adSchemaDefaults} from './Ad';
 import {FPS, Reel, reelDuration} from './reel/Reel';
 import {allReels} from './reel/concepts';
 import {HUSS_FPS, HussVideo, hussDefaults, hussDuration} from './huss/HussVideo';
-import {DAILY_DURATION, DAILY_FPS, DailyDebate, dailyDebateDefaults} from './daily/DailyDebate';
+import {DAILY_FPS, DailyDebate, dailyDebateDefaults, dailyDuration} from './daily/DailyDebate';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -25,11 +25,12 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="DailyDebate"
           component={DailyDebate}
-          durationInFrames={DAILY_DURATION}
+          durationInFrames={dailyDuration(dailyDebateDefaults)}
           fps={DAILY_FPS}
           width={1080}
           height={1920}
           defaultProps={dailyDebateDefaults}
+          calculateMetadata={({props}) => ({durationInFrames: dailyDuration(props)})}
         />
       </Folder>
       <Folder name="Reels">

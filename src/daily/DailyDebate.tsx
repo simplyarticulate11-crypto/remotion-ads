@@ -12,6 +12,7 @@ import {
 } from 'remotion';
 import {URL, WORDMARK, colors, fonts} from '../brand/brand';
 import {Caption, Captions} from '../reel/Reel';
+import dailyVoCaptions from './dailyVoCaptions.json';
 
 /**
  * Concept 1: Daily Debate Drop. One video per day from props.
@@ -25,12 +26,22 @@ export type DailyDebateProps = {
   topScore?: number;
   voiceoverSrc?: string;
   captions?: Caption[];
+  /** Scene start times in seconds (match these to the voiceover) and total length. */
+  timings?: {pick: number; timer: number; end: number; total: number};
+  musicSrc?: string;
 };
 
 export const dailyDebateDefaults: DailyDebateProps = {
   date: 'Sat, Dec 13',
   claim: 'Remote work is better than office work.',
+  voiceoverSrc: 'audio/daily-vo.mp3',
+  musicSrc: 'audio/huss-beat.wav',
+  timings: {pick: 3.8, timer: 6.18, end: 8.92, total: 12},
+  captions: dailyVoCaptions,
 };
+
+const DEFAULT_TIMINGS = {pick: 3.2, timer: 6, end: 9.2, total: 12};
+export const dailyDuration = (p: DailyDebateProps) => Math.round((p.timings ?? DEFAULT_TIMINGS).total * DAILY_FPS);
 
 export const DAILY_FPS = 30;
 export const DAILY_DURATION = 12 * DAILY_FPS;
@@ -268,9 +279,11 @@ export const DailyDebate: React.FC<DailyDebateProps> = (props) => {
   const {durationInFrames} = useVideoConfig();
   const src = props.imageUrl ? (props.imageUrl.startsWith('http') ? props.imageUrl : staticFile(props.imageUrl)) : null;
   const sec = (s: number) => Math.round(s * DAILY_FPS);
+  const tm = props.timings ?? DEFAULT_TIMINGS;
   return (
     <AbsoluteFill style={{background: colors.bg}}>
       {props.voiceoverSrc ? <Audio src={staticFile(props.voiceoverSrc)} /> : null}
+      {props.musicSrc ? <Audio src={staticFile(props.musicSrc)} volume={0.1} /> : null}
       {src ? (
         <AbsoluteFill>
           <Img
@@ -292,16 +305,16 @@ export const DailyDebate: React.FC<DailyDebateProps> = (props) => {
           }}
         />
       )}
-      <Sequence durationInFrames={sec(3.2)}>
+      <Sequence durationInFrames={sec(tm.pick)}>
         <ClaimScene {...props} />
       </Sequence>
-      <Sequence from={sec(3.2)} durationInFrames={sec(2.8)}>
+      <Sequence from={sec(tm.pick)} durationInFrames={sec(tm.timer - tm.pick)}>
         <PickScene {...props} />
       </Sequence>
-      <Sequence from={sec(6)} durationInFrames={sec(3.2)}>
+      <Sequence from={sec(tm.timer)} durationInFrames={sec(tm.end - tm.timer)}>
         <TimerScene />
       </Sequence>
-      <Sequence from={sec(9.2)}>
+      <Sequence from={sec(tm.end)}>
         <EndScene topScore={props.topScore} />
       </Sequence>
       {props.captions ? (

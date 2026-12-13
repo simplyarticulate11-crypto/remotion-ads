@@ -24,48 +24,54 @@ export const concepts: Record<string, ReelProps> = {
   UmCounter: {
     brand,
     hook: 'I said *"um"* 9 times in 30 seconds.',
-    hookSeconds: 2.2,
+    hookSeconds: 3.76,
     tag: 'Demo take',
     fillerCounter: true,
     beats: [
-      {text: '"~So,~ ~um,~ I think homework should go."', seconds: 2.4, quote: true},
-      {text: '"Kids ~like~ already sit through, ~uh,~ seven hours of…"', seconds: 2.6, quote: true},
-      {text: 'Pro flags filler words *the moment* you say them.', seconds: 2.4},
+      {text: '"~So,~ ~um,~ I think homework should go."', seconds: 3.04, quote: true},
+      {text: '"Kids ~like~ already sit through, ~uh,~ seven hours of…"', seconds: 3.2, quote: true},
+      {text: 'Pro flags filler words *the moment* you say them.', seconds: 2.64},
     ],
     cta: 'Count yours free',
     ctaSub: 'Free to start. Link in bio.',
-    endSeconds: 2.6,
+    endSeconds: 2.5,
+    voiceover: 'audio/um-vo.mp3',
+    music: 'audio/huss-beat.wav',
   },
   // Concept 3: Take 1 vs Take 2.
   BeforeAfter: {
     brand,
     hook: 'Same topic. *One fix.* Two minutes apart.',
-    hookSeconds: 2.2,
+    hookSeconds: 3.2,
     tag: 'Demo take',
     beats: [
-      {label: 'TAKE 1', text: '"So there are a lot of factors, and, it depends, but maybe we should…"', seconds: 2.6, quote: true},
-      {label: 'ONE THING TO FIX', text: 'Your recommendation comes after a long setup. *Open with it.*', seconds: 2.8},
-      {label: 'TAKE 2', text: '"My recommendation: *start Monday.* Here\'s why."', seconds: 2.4, quote: true},
-      {text: 'Speak for a minute. *Fix one thing.* Go again.', seconds: 2.2},
+      {label: 'TAKE 1', text: '"So there are a lot of factors, and, it depends, but maybe we should…"', seconds: 5.36, quote: true},
+      {label: 'ONE THING TO FIX', text: 'Your recommendation comes after a long setup. *Open with it.*', seconds: 4.68},
+      {label: 'TAKE 2', text: '"My recommendation: *start Monday.* Here\'s why."', seconds: 3.04, quote: true},
+      {text: 'Speak for a minute. *Fix one thing.* Go again.', seconds: 3.22},
     ],
     cta: 'Start my first minute',
     ctaSub: 'Free to start. Link in bio.',
-    endSeconds: 2.6,
+    endSeconds: 2.9,
+    voiceover: 'audio/beforeafter-vo.mp3',
+    music: 'audio/huss-beat.wav',
   },
   // Concept 4: The 3-Second Rule (answer first).
   ThreeSecondRule: {
     brand,
     hook: "If they don't know your point in *3 seconds,* you lost them.",
-    hookSeconds: 2.6,
+    hookSeconds: 3.7,
     beats: [
-      {label: 'STEP 1', text: '*Answer* first.', seconds: 1.6},
-      {label: 'STEP 2', text: 'Give *one* example.', seconds: 1.6},
-      {label: 'STEP 3', text: 'Finish with the *takeaway.*', seconds: 1.8},
-      {label: 'TRY IT', text: '"Writing tomorrow\'s first task before bed helps me *start faster.*"', seconds: 2.8, quote: true},
+      {label: 'STEP 1', text: '*Answer* first.', seconds: 2.22},
+      {label: 'STEP 2', text: 'Give *one* example.', seconds: 2.4},
+      {label: 'STEP 3', text: 'Finish with the *takeaway.*', seconds: 2.64},
+      {label: 'TRY IT', text: '"Writing tomorrow\'s first task before bed helps me *start faster.*"', seconds: 4.6, quote: true},
     ],
     cta: 'Practice it in 60 seconds',
     ctaSub: 'Free, no account needed. Link in bio.',
-    endSeconds: 2.6,
+    endSeconds: 4.04,
+    voiceover: 'audio/threesecond-vo.mp3',
+    music: 'audio/huss-beat.wav',
   },
 };
 
@@ -73,16 +79,18 @@ export const concepts: Record<string, ReelProps> = {
 concepts.ProTrial = {
   brand,
   hook: 'You did the hard part: *you spoke.*',
-  hookSeconds: 2.2,
+  hookSeconds: 2.6,
   beats: [
-    {label: 'PRO', text: 'Scores *every* take.', seconds: 1.8},
-    {label: 'PRO', text: 'Names the *one thing* to fix next.', seconds: 2},
-    {label: 'PRO', text: 'Flags ~um~ *while* you speak.', seconds: 2},
-    {label: 'PRO', text: 'Builds a weekly plan from *your* takes.', seconds: 2.2},
+    {label: 'PRO', text: 'Scores *every* take.', seconds: 1.96},
+    {label: 'PRO', text: 'Names the *one thing* to fix next.', seconds: 2.4},
+    {label: 'PRO', text: 'Flags ~um~ *while* you speak.', seconds: 2.32},
+    {label: 'PRO', text: 'Builds a weekly plan from *your* takes.', seconds: 3.17},
   ],
   cta: 'Start 3-day free trial',
   ctaSub: 'Then $6.99/mo. Cancel anytime. Link in bio.',
-  endSeconds: 2.8,
+  endSeconds: 6.25,
+    voiceover: 'audio/protrial-vo.mp3',
+    music: 'audio/huss-beat.wav',
 };
 
 // Audience tests: same video, different hook. Let results decide.
@@ -110,6 +118,7 @@ export const audienceHooks: Record<string, Record<string, string>> = {
 export const allReels: Record<string, ReelProps> = {...concepts};
 for (const [aud, hooks] of Object.entries(audienceHooks)) {
   for (const [id, hook] of Object.entries(hooks)) {
-    allReels[`${id}-${aud}`] = {...concepts[id], hook};
+    // Voiceover lines are per hook, so variants stay music-only until they get their own VO.
+    allReels[`${id}-${aud}`] = {...concepts[id], hook, voiceover: undefined};
   }
 }

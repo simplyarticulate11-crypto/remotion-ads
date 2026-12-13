@@ -58,6 +58,8 @@ export type ReelProps = {
   endSeconds: number;
   /** Optional voiceover file in public/, e.g. "vo/concept1.mp3". */
   voiceover?: string;
+  /** Optional background music file in public/, played quietly under the voice. */
+  music?: string;
   /** Small persistent tag, e.g. "Demo take" for scripted examples. */
   tag?: string;
   /** Show a running filler-word counter (counts ~tilde~ words). */
@@ -421,6 +423,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
     >
       <Waveform brand={brand} />
       {voiceover ? <Audio src={staticFile(voiceover)} /> : null}
+      {props.music ? <Audio src={staticFile(props.music)} volume={0.1} /> : null}
       <Sequence durationInFrames={Math.round(hookSeconds * FPS)}>
         <Hook text={hook} brand={brand} />
       </Sequence>
