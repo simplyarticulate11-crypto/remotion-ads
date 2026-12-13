@@ -87,9 +87,17 @@ const Words: React.FC<{
         rowGap: size * 0.1,
       }}
     >
-      {words.map((raw, i) => {
-        const hl = /^\*.*\*[.,!?]*$/.test(raw);
-        const w = raw.replace(/\*/g, '');
+      {(() => {
+        // Track *phrase* state across words so multi-word highlights work.
+        let on = false;
+        return words.map((raw) => {
+          const starts = raw.startsWith('*') || raw.startsWith('"*');
+          if (starts) on = true;
+          const hl = on;
+          if (/\*[.,!?"']*$/.test(raw)) on = false;
+          return {hl, w: raw.replace(/\*/g, '')};
+        });
+      })().map(({hl, w}, i) => {
         const s = spring({frame: frame - i * stagger, fps, config: {damping: 14, mass: 0.6}});
         return (
           <span

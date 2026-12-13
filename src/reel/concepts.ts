@@ -12,7 +12,8 @@ export const brand: Brand = {
   fontFamily: 'Inter, "Helvetica Neue", Arial, sans-serif',
 };
 
-// DRAFT copy. Assumes simplyarticulate helps people speak clearly and confidently.
+// DRAFT copy, based on simplyarticulate.com: spin a topic, speak for a minute, hear it back,
+// AI feedback names one thing to fix next. Free in the browser, no account needed.
 export const concepts: Record<string, ReelProps> = {
   // 1. Pattern interrupt: call out the habit the viewer already knows they have.
   UmCounter: {
@@ -22,10 +23,11 @@ export const concepts: Record<string, ReelProps> = {
     beats: [
       {text: 'Nobody told you. But *everyone* noticed.', seconds: 2.2},
       {text: 'Filler words make smart people sound *unsure*.', seconds: 2.4},
-      {text: 'Fix it in *5 minutes* a day.', seconds: 2},
+      {text: 'Spin a topic. Talk for *one minute*.', seconds: 2.2},
+      {text: 'Hear it back. Fix *one thing*.', seconds: 2},
     ],
-    cta: 'Start free',
-    ctaSub: 'Speak like you mean it.',
+    cta: 'Try it free',
+    ctaSub: 'simplyarticulate.com · no account needed',
     endSeconds: 2.6,
   },
   // 2. Before/after transformation.
@@ -37,9 +39,10 @@ export const concepts: Record<string, ReelProps> = {
       {text: '"So, like, I kind of think maybe we could…"', seconds: 2.4},
       {text: '"Here\'s my *recommendation*."', seconds: 2},
       {text: 'One gets the *promotion*.', seconds: 1.8},
+      {text: 'Practice the second one. *One minute* a day.', seconds: 2.2},
     ],
-    cta: 'Start free',
-    ctaSub: 'Say less. Mean more.',
+    cta: 'Try it free',
+    ctaSub: 'simplyarticulate.com · no account needed',
     endSeconds: 2.6,
   },
   // 3. Quick tip / value-first: earns saves and shares.
@@ -51,10 +54,10 @@ export const concepts: Record<string, ReelProps> = {
       {text: 'Before you answer, *pause*.', seconds: 1.8},
       {text: 'Silence reads as *confidence*.', seconds: 2},
       {text: 'Rushing reads as *nerves*.', seconds: 1.8},
-      {text: 'Want 30 more tricks like this?', seconds: 2},
+      {text: 'Try it on today\'s *daily challenge*.', seconds: 2},
     ],
-    cta: 'Follow for more',
-    ctaSub: 'Practice daily with simplyarticulate',
+    cta: 'Try it free',
+    ctaSub: 'simplyarticulate.com · no account needed',
     endSeconds: 2.6,
   },
 };
