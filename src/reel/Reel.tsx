@@ -19,6 +19,10 @@ export type Beat = {
   text: string;
   /** Seconds this beat stays on screen. */
   seconds: number;
+  /** Render as a spoken quote in the serif face. */
+  quote?: boolean;
+  /** Small label above the text, e.g. "TAKE 1" or "ONE THING TO FIX". */
+  label?: string;
 };
 
 export type Brand = {
@@ -32,9 +36,14 @@ export type Brand = {
   fg: string;
   /** Highlight / CTA color. */
   accent: string;
+  /** Accent color for small text/labels on the background. */
+  accentText: string;
   /** Text color on top of the accent color. */
   onAccent: string;
   fontFamily: string;
+  serifFamily: string;
+  /** Color for flagged filler words (~um~). */
+  danger: string;
   /** Optional logo file in public/, e.g. "logo.png". */
   logo?: string;
 };
@@ -49,9 +58,18 @@ export type ReelProps = {
   endSeconds: number;
   /** Optional voiceover file in public/, e.g. "vo/concept1.mp3". */
   voiceover?: string;
+  /** Small persistent tag, e.g. "Demo take" for scripted examples. */
+  tag?: string;
+  /** Show a running filler-word counter (counts ~tilde~ words). */
+  fillerCounter?: boolean;
+  /** Word-by-word captions for the voiceover, shown low in the safe zone. */
+  captions?: Caption[];
 };
 
 export const FPS = 30;
+
+/** Word timings for burned-in captions (same shape as @remotion/captions). */
+export type Caption = {text: string; startMs: number; endMs: number};
 
 export const reelDuration = (p: ReelProps) =>
   Math.round(
@@ -66,18 +84,20 @@ const Words: React.FC<{
   brand: Brand;
   size: number;
   stagger?: number;
-}> = ({text, brand, size, stagger = 3}) => {
+  serif?: boolean;
+}> = ({text, brand, size, stagger = 3, serif = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const words = text.split(' ');
   return (
     <div
       style={{
-        fontFamily: brand.fontFamily,
+        fontFamily: serif ? brand.serifFamily : brand.fontFamily,
         fontSize: size,
-        fontWeight: 900,
-        lineHeight: 1.08,
-        letterSpacing: -1,
+        fontWeight: serif ? 700 : 900,
+        fontStyle: 'normal',
+        lineHeight: 1.12,
+        letterSpacing: serif ? 0 : -1,
         color: brand.fg,
         textAlign: 'center',
         display: 'flex',
@@ -95,9 +115,10 @@ const Words: React.FC<{
           if (starts) on = true;
           const hl = on;
           if (/\*[.,!?"']*$/.test(raw)) on = false;
-          return {hl, w: raw.replace(/\*/g, '')};
+          const filler = /~/.test(raw);
+          return {hl, filler, w: raw.replace(/[*~]/g, '')};
         });
-      })().map(({hl, w}, i) => {
+      })().map(({hl, filler, w}, i) => {
         const s = spring({frame: frame - i * stagger, fps, config: {damping: 14, mass: 0.6}});
         return (
           <span
@@ -106,10 +127,12 @@ const Words: React.FC<{
               display: 'inline-block',
               opacity: interpolate(s, [0, 0.4], [0, 1], {extrapolateRight: 'clamp'}),
               transform: `translateY(${interpolate(s, [0, 1], [50, 0])}px) scale(${interpolate(s, [0, 1], [0.8, 1])})`,
-              color: hl ? brand.onAccent : brand.fg,
-              background: hl ? brand.accent : 'transparent',
-              padding: hl ? `0 ${size * 0.15}px` : 0,
-              borderRadius: hl ? size * 0.15 : 0,
+              color: filler ? brand.danger : hl ? brand.onAccent : brand.fg,
+              background: hl ? brand.accent : filler ? `${brand.danger}22` : 'transparent',
+              padding: hl || filler ? `0 ${size * 0.15}px` : 0,
+              borderRadius: hl || filler ? size * 0.15 : 0,
+              textDecoration: filler ? `underline wavy ${brand.danger}` : 'none',
+              textUnderlineOffset: size * 0.12,
             }}
           >
             {w}
@@ -139,7 +162,8 @@ const Hook: React.FC<{text: string; brand: Brand}> = ({text, brand}) => {
   );
 };
 
-const BeatCard: React.FC<{text: string; brand: Brand; index: number}> = ({text, brand, index}) => {
+const BeatCard: React.FC<{beat: Beat; brand: Brand; index: number}> = ({beat, brand, index}) => {
+  const {text, quote, label} = beat;
   const frame = useCurrentFrame();
   const drift = interpolate(frame, [0, 90], [0, index % 2 ? -12 : 12]);
   return (
@@ -149,9 +173,25 @@ const BeatCard: React.FC<{text: string; brand: Brand; index: number}> = ({text, 
         justifyContent: 'center',
         alignItems: 'center',
         transform: `translateY(${drift}px)`,
+        flexDirection: 'column',
+        gap: 40,
       }}
     >
-      <Words text={text} brand={brand} size={96} />
+      {label ? (
+        <div
+          style={{
+            fontFamily: brand.fontFamily,
+            fontSize: 38,
+            fontWeight: 800,
+            letterSpacing: 4,
+            color: brand.accentText,
+            opacity: interpolate(frame, [0, 6], [0, 1], {extrapolateRight: 'clamp'}),
+          }}
+        >
+          {label}
+        </div>
+      ) : null}
+      <Words text={text} brand={brand} size={quote ? 84 : 96} serif={quote} stagger={quote ? 2 : 3} />
     </AbsoluteFill>
   );
 };
@@ -174,13 +214,8 @@ const EndCard: React.FC<{brand: Brand; cta: string; ctaSub: string}> = ({brand, 
       }}
     >
       <div style={{transform: `scale(${logoIn})`, textAlign: 'center'}}>
-        {brand.logo ? (
-          <Img src={staticFile(brand.logo)} style={{width: 360}} />
-        ) : (
-          <div style={{fontSize: 92, fontWeight: 900, color: brand.fg, letterSpacing: -2}}>
-            {brand.name}
-          </div>
-        )}
+        {brand.logo ? <Img src={staticFile(brand.logo)} style={{width: 260, marginBottom: 24}} /> : null}
+        <div style={{fontSize: 88, fontWeight: 800, color: brand.fg, letterSpacing: -2}}>{brand.name}</div>
       </div>
       <div
         style={{
@@ -232,6 +267,109 @@ const Waveform: React.FC<{brand: Brand}> = ({brand}) => {
   );
 };
 
+const FillerCounter: React.FC<{props: ReelProps}> = ({props}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  // Count each ~filler~ as it appears on screen (uses the same stagger as Words).
+  let start = Math.round(props.hookSeconds * FPS);
+  let count = 0;
+  let lastHit = -999;
+  props.beats.forEach((b) => {
+    b.text.split(' ').forEach((w, i) => {
+      const at = start + i * (b.quote ? 2 : 3) + 4;
+      if (w.includes('~') && frame >= at) {
+        count++;
+        lastHit = at;
+      }
+    });
+    start += Math.round(b.seconds * FPS);
+  });
+  const endAt = start;
+  if (frame >= endAt) return null;
+  const bump = spring({frame: frame - lastHit, fps, config: {damping: 8}});
+  const scale = lastHit > 0 ? 1 + 0.25 * (1 - bump) : 1;
+  const b = props.brand;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 250,
+        right: SAFE.right,
+        fontFamily: b.fontFamily,
+        background: b.danger + '22',
+        border: `3px solid ${b.danger}`,
+        color: b.danger,
+        borderRadius: 24,
+        padding: '14px 26px',
+        fontSize: 36,
+        fontWeight: 800,
+        transform: `scale(${scale})`,
+        transformOrigin: 'right center',
+      }}
+    >
+      Filler words: {count}
+    </div>
+  );
+};
+
+/** Shows the current voiceover phrase (up to 4 words), highlighting the word being spoken. */
+export const Captions: React.FC<{captions: Caption[]; color: string; highlight: string; fontFamily: string}> = ({
+  captions,
+  color,
+  highlight,
+  fontFamily,
+}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const ms = (frame / fps) * 1000;
+  const idx = captions.findIndex((c) => ms >= c.startMs && ms < c.endMs);
+  if (idx < 0) return null;
+  const start = idx - (idx % 4);
+  const group = captions.slice(start, start + 4);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: SAFE.left,
+        right: SAFE.right,
+        bottom: SAFE.bottom + 10,
+        textAlign: 'center',
+        fontFamily,
+        fontSize: 50,
+        fontWeight: 800,
+        color,
+        textShadow: '0 4px 16px rgba(0,0,0,0.8)',
+      }}
+    >
+      {group.map((c, i) => (
+        <span key={i} style={{color: start + i === idx ? highlight : color, marginRight: 14}}>
+          {c.text.trim()}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+const Tag: React.FC<{text: string; brand: Brand}> = ({text, brand}) => (
+  <div
+    style={{
+      position: 'absolute',
+      top: 256,
+      left: SAFE.left,
+      fontFamily: brand.fontFamily,
+      fontSize: 30,
+      fontWeight: 700,
+      color: brand.fg,
+      opacity: 0.6,
+      border: `2px solid ${brand.fg}55`,
+      borderRadius: 999,
+      padding: '8px 22px',
+    }}
+  >
+    {text}
+  </div>
+);
+
 const ProgressBar: React.FC<{brand: Brand}> = ({brand}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
@@ -272,7 +410,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
     cursor += len;
     return (
       <Sequence key={i} from={from} durationInFrames={len}>
-        <BeatCard text={b.text} brand={brand} index={i} />
+        <BeatCard beat={b} brand={brand} index={i} />
       </Sequence>
     );
   });
@@ -290,6 +428,11 @@ export const Reel: React.FC<ReelProps> = (props) => {
       <Sequence from={cursor}>
         <EndCard brand={brand} cta={cta} ctaSub={ctaSub} />
       </Sequence>
+      {props.fillerCounter ? <FillerCounter props={props} /> : null}
+      {props.captions ? (
+        <Captions captions={props.captions} color={brand.fg} highlight={brand.accentText} fontFamily={brand.fontFamily} />
+      ) : null}
+      {props.tag ? <Tag text={props.tag} brand={brand} /> : null}
       <ProgressBar brand={brand} />
     </AbsoluteFill>
   );
