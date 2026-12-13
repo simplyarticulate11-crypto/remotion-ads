@@ -14,6 +14,7 @@ import {URL, WORDMARK, colors, fonts} from '../brand/brand';
 import type {Caption} from '../reel/Reel';
 import {Blox, BloxPose} from './Blox';
 import {Room, Town} from './Town';
+import hussVoCaptions from './hussVoCaptions.json';
 
 /**
  * "In this town everybody... except me. HUSS HUSS HUSS." meme format, rebuilt with original art.
@@ -34,16 +35,19 @@ export const HUSS_FPS = 30;
 
 export const hussDefaults: HussProps = {
   musicSrc: 'audio/huss-beat.wav',
-  musicVolume: 0.35,
+  musicVolume: 0.16,
+  voiceoverSrc: 'audio/huss-vo.mp3',
+  // Word timings returned by ElevenLabs for the voiceover (voice: Marcus, eleven_v4).
+  captions: hussVoCaptions,
   lines: [
-    {at: 0.2, end: 3.3, scene: 'town', text: 'In this town, everybody says "um"… except me.'},
-    {at: 3.4, end: 5.3, scene: 'huss', text: 'HUSS! HUSS! HUSS!'},
-    {at: 5.4, end: 9.4, scene: 'windows', text: 'Every single meeting, somebody rambles. Like, like, like.'},
-    {at: 9.5, end: 12.9, scene: 'alone', text: 'Nobody practices speaking. Not even one minute.'},
-    {at: 13.0, end: 14.2, scene: 'exceptme', text: 'Except me.'},
-    {at: 14.3, end: 18.9, scene: 'room', text: 'I spin a topic. I talk for sixty seconds. I fix one thing.'},
-    {at: 19.0, end: 20.9, scene: 'huss', text: 'HUSS! HUSS! HUSS!'},
-    {at: 21.0, end: 24.5, scene: 'end', text: 'SimplyArticulate. Link in bio.'},
+    {at: 0.0, end: 4.9, scene: 'town', text: 'In this town, everybody says "um"… except me.'},
+    {at: 5.0, end: 7.0, scene: 'huss', text: 'HUSS! HUSS! HUSS!'},
+    {at: 7.05, end: 11.6, scene: 'windows', text: 'Every single meeting, somebody rambles. Like, like, like.'},
+    {at: 11.7, end: 14.8, scene: 'alone', text: 'Nobody practices speaking. Not even one minute.'},
+    {at: 14.85, end: 15.8, scene: 'exceptme', text: 'Except me.'},
+    {at: 15.85, end: 20.9, scene: 'room', text: 'I spin a topic. I talk for sixty seconds. I fix one thing.'},
+    {at: 21.0, end: 22.9, scene: 'huss', text: 'HUSS! HUSS! HUSS!'},
+    {at: 23.0, end: 25.8, scene: 'end', text: 'SimplyArticulate. Link in bio.'},
   ],
 };
 
@@ -77,7 +81,7 @@ const WordCaption: React.FC<{captions: Caption[]}> = ({captions}) => {
   const isHuss = /huss/i.test(c.text);
   const local = frame - Math.round((c.startMs / 1000) * fps);
   const pop = spring({frame: local, fps, config: {damping: 9, mass: 0.5}});
-  const filler = /^(like|um|"um"…?),?\.?$/i.test(c.text.replace(/[“”]/g, '"'));
+  const filler = /^(like|um)$/i.test(c.text.replace(/[^a-z]/gi, ''));
   return (
     <div
       style={{
@@ -97,7 +101,7 @@ const WordCaption: React.FC<{captions: Caption[]}> = ({captions}) => {
         letterSpacing: isHuss ? 4 : 0,
       }}
     >
-      {c.text.replace(/[,.…]+$/, '')}
+      {c.text.replace(/[,.…]+$/, '').replace(/"$/, '"')}
     </div>
   );
 };
