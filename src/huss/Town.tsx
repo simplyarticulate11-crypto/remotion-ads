@@ -25,7 +25,7 @@ const House: React.FC<{x: number; y: number; w: number; h: number; color: string
         y={y + 30 + Math.floor(i / 2) * 90}
         width={w / 2 - 54}
         height={60}
-        fill={on ? '#f2d74e' : '#1b2233'}
+        fill={on ? '#5ad1ff' : '#1b2233'}
         opacity={on ? 0.9 : 1}
       />
     ))}
@@ -33,7 +33,7 @@ const House: React.FC<{x: number; y: number; w: number; h: number; color: string
 );
 
 export const PartyHouse: React.FC<{x: number; y: number; frame: number}> = ({x, y, frame}) => {
-  const colors = ['#ff8199', '#5ad1ff', '#f2d74e', '#4fc3a1', '#8fb6ff'];
+  const colors = ['#ff8199', '#5ad1ff', '#b18cff', '#4fc3a1', '#8fb6ff'];
   const w = 460;
   const h = 300;
   return (
@@ -48,7 +48,7 @@ export const PartyHouse: React.FC<{x: number; y: number; frame: number}> = ({x, 
         const by = y + 150 - Math.abs(Math.sin(frame / 4 + i)) * 26;
         return (
           <g key={i}>
-            <rect x={bx} y={by} width={34} height={34} fill="#f6c453" />
+            <rect x={bx} y={by} width={34} height={34} fill="#e0a982" />
             <rect x={bx - 4} y={by + 34} width={42} height={40} fill={colors[(i + 2) % colors.length]} />
           </g>
         );
@@ -84,8 +84,8 @@ export const Town: React.FC<{frame: number; party?: boolean}> = ({frame, party =
           <stop offset="1" stopColor="#24305a" />
         </linearGradient>
         <radialGradient id="lamp" cx="0.5" cy="0" r="0.8">
-          <stop offset="0" stopColor="#f2d74e" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#f2d74e" stopOpacity="0" />
+          <stop offset="0" stopColor="#5ad1ff" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#5ad1ff" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width={W} height={H} fill="url(#sky)" />
@@ -109,7 +109,7 @@ export const Town: React.FC<{frame: number; party?: boolean}> = ({frame, party =
       <rect x={0} y={1130} width={W} height={60} fill="#3b4256" />
       <rect x={0} y={1190} width={W} height={300} fill="#1c2230" />
       {new Array(8).fill(0).map((_, i) => (
-        <rect key={i} x={i * 160 - ((frame * 2) % 160) + 20} y={1330} width={90} height={14} fill="#f2d74e" opacity={0.8} />
+        <rect key={i} x={i * 160 - ((frame * 2) % 160) + 20} y={1330} width={90} height={14} fill="#5ad1ff" opacity={0.8} />
       ))}
       <rect x={0} y={1490} width={W} height={70} fill="#3b4256" />
       <rect x={0} y={1560} width={W} height={360} fill="#1f3b2c" />
@@ -149,13 +149,13 @@ export const Room: React.FC<{frame: number; fps: number; timerStart: number}> = 
         cy={1010}
         r={70}
         fill="none"
-        stroke="#f2d74e"
+        stroke="#5ad1ff"
         strokeWidth={12}
         strokeDasharray={2 * Math.PI * 70}
         strokeDashoffset={2 * Math.PI * 70 * (1 - secs / 60)}
         transform="rotate(-90 770 1010)"
       />
-      <text x={770} y={1026} textAnchor="middle" fontSize={44} fontWeight={800} fill="#f2d74e" fontFamily="Inter">
+      <text x={770} y={1026} textAnchor="middle" fontSize={44} fontWeight={800} fill="#5ad1ff" fontFamily="Inter">
         {label}
       </text>
       <text x={770} y={1135} textAnchor="middle" fontSize={22} fontWeight={700} fill="#8fb6ff" fontFamily="Inter">

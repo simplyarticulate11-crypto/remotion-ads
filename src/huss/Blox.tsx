@@ -6,8 +6,8 @@ import React from 'react';
  */
 export type BloxPose = 'idle' | 'dribble' | 'huss' | 'talk';
 
-const SKIN = '#f6c453';
-const SKIN_SIDE = '#d9a63a';
+const SKIN = '#e0a982';
+const SKIN_SIDE = '#b9845f';
 const HOODIE = '#2f62ea';
 const HOODIE_SIDE = '#2149b8';
 const PANTS = '#202530';

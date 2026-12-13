@@ -121,10 +121,10 @@ const Windows: React.FC<{frame: number}> = ({frame}) => {
           const show = frame > i * 12;
           const bob = Math.sin(frame / 5 + i) * 6;
           return (
-            <div key={i} style={{background: '#f2d74e', border: '16px solid #2a3550', position: 'relative', overflow: 'hidden'}}>
+            <div key={i} style={{background: '#dfe7f5', border: '16px solid #2a3550', position: 'relative', overflow: 'hidden'}}>
               {/* office worker block */}
               <div style={{position: 'absolute', left: '38%', bottom: 0, transform: `translateY(${bob}px)`}}>
-                <div style={{width: 90, height: 90, background: '#f6c453', border: '4px solid #1a1a1a'}} />
+                <div style={{width: 90, height: 90, background: '#e0a982', border: '4px solid #1a1a1a'}} />
                 <div style={{width: 120, height: 120, marginLeft: -15, background: ['#4fc3a1', '#ff8199', '#5ad1ff'][i % 3], border: '4px solid #1a1a1a'}} />
               </div>
               {show ? (

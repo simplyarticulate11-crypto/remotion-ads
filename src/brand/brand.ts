@@ -27,7 +27,7 @@ export const colors = {
   blueText: '#8fb6ff',
   cyan: '#5ad1ff',
   think: '#7cc0ff',
-  speak: '#f2d74e',
+  speak: '#5ad1ff', // no yellow in videos (user rule); was #f2d74e
   reward: '#4fc3a1',
   danger: '#ff8199',
   dangerFill: '#c8314f',
