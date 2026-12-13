@@ -5,6 +5,7 @@ import {FPS, Reel, reelDuration} from './reel/Reel';
 import {allReels} from './reel/concepts';
 import {HUSS_FPS, HussVideo, hussDefaults, hussDuration} from './huss/HussVideo';
 import {HussReal} from './huss/HussReal';
+import {HUSS_FAST_DURATION, HussRealFast} from './huss/HussRealFast';
 import {DAILY_FPS, DailyDebate, dailyDebateDefaults, dailyDuration} from './daily/DailyDebate';
 
 export const RemotionRoot: React.FC = () => {
@@ -28,6 +29,24 @@ export const RemotionRoot: React.FC = () => {
           fps={HUSS_FPS}
           width={1080}
           height={1920}
+        />
+        <Composition
+          id="HussHussHuss-Fast"
+          component={HussRealFast}
+          durationInFrames={HUSS_FAST_DURATION}
+          fps={HUSS_FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{withMusic: true}}
+        />
+        <Composition
+          id="HussHussHuss-Fast-VoiceOnly"
+          component={HussRealFast}
+          durationInFrames={HUSS_FAST_DURATION}
+          fps={HUSS_FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{withMusic: false}}
         />
       </Folder>
       <Folder name="Daily">
