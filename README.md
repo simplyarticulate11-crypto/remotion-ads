@@ -11,6 +11,16 @@ npm run render:vertical# renders out/ad-vertical.mp4 (1080x1920, Reels/TikTok/Sh
 npm run still          # renders a thumbnail PNG
 ```
 
+## Reels / TikTok campaign (9:16)
+`src/reel/Reel.tsx` is a reusable 1080x1920 reel: punch-in hook, kinetic caption beats, animated end card,
+progress bar and voice waveform, with text kept inside the TikTok/Reels safe zone.
+Concepts live in `src/reel/concepts.ts` (one composition each, `Reel-<Name>`). Wrap a word in `*stars*` to highlight it.
+Put a logo or voiceover in `public/` and set `brand.logo` / `voiceover`. Duration is computed from the beats.
+
+```bash
+npx remotion render Reel-UmCounter out/um-counter.mp4
+```
+
 ## Customising an ad
 Edit `adSchemaDefaults` in `src/Ad.tsx`, or pass props at render time:
 ```bash
