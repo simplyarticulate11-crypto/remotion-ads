@@ -4,6 +4,7 @@ import {Ad, adSchemaDefaults} from './Ad';
 import {FPS, Reel, reelDuration} from './reel/Reel';
 import {allReels} from './reel/concepts';
 import {HUSS_FPS, HussVideo, hussDefaults, hussDuration} from './huss/HussVideo';
+import {HussReal} from './huss/HussReal';
 import {DAILY_FPS, DailyDebate, dailyDebateDefaults, dailyDuration} from './daily/DailyDebate';
 
 export const RemotionRoot: React.FC = () => {
@@ -19,6 +20,14 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           defaultProps={hussDefaults}
           calculateMetadata={({props}) => ({durationInFrames: hussDuration(props)})}
+        />
+        <Composition
+          id="HussHussHuss-Realistic"
+          component={HussReal}
+          durationInFrames={hussDuration(hussDefaults)}
+          fps={HUSS_FPS}
+          width={1080}
+          height={1920}
         />
       </Folder>
       <Folder name="Daily">

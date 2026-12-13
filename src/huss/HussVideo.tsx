@@ -72,7 +72,7 @@ export const estimateCaptions = (lines: ScriptLine[]): Caption[] => {
 };
 
 /** Big single-word caption, the meme's signature look. HUSS words slam in huge. */
-const WordCaption: React.FC<{captions: Caption[]}> = ({captions}) => {
+export const WordCaption: React.FC<{captions: Caption[]}> = ({captions}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ms = (frame / fps) * 1000;
@@ -154,7 +154,7 @@ const Windows: React.FC<{frame: number}> = ({frame}) => {
   );
 };
 
-const EndCard: React.FC = () => {
+export const EndCard: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const s = spring({frame, fps, config: {damping: 12}});
