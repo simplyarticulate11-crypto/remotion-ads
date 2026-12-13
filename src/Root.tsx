@@ -3,11 +3,24 @@ import {Composition, Folder} from 'remotion';
 import {Ad, adSchemaDefaults} from './Ad';
 import {FPS, Reel, reelDuration} from './reel/Reel';
 import {allReels} from './reel/concepts';
+import {HUSS_FPS, HussVideo, hussDefaults, hussDuration} from './huss/HussVideo';
 import {DAILY_DURATION, DAILY_FPS, DailyDebate, dailyDebateDefaults} from './daily/DailyDebate';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="Trends">
+        <Composition
+          id="HussHussHuss"
+          component={HussVideo}
+          durationInFrames={hussDuration(hussDefaults)}
+          fps={HUSS_FPS}
+          width={1080}
+          height={1920}
+          defaultProps={hussDefaults}
+          calculateMetadata={({props}) => ({durationInFrames: hussDuration(props)})}
+        />
+      </Folder>
       <Folder name="Daily">
         <Composition
           id="DailyDebate"
