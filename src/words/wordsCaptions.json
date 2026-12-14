@@ -1,0 +1,237 @@
+[
+ {
+  "text": "You",
+  "startMs": 80,
+  "endMs": 240
+ },
+ {
+  "text": "say",
+  "startMs": 240,
+  "endMs": 400
+ },
+ {
+  "text": "about",
+  "startMs": 400,
+  "endMs": 800
+ },
+ {
+  "text": "sixteen",
+  "startMs": 800,
+  "endMs": 1360
+ },
+ {
+  "text": "thousand",
+  "startMs": 1360,
+  "endMs": 1840
+ },
+ {
+  "text": "words",
+  "startMs": 1840,
+  "endMs": 2080
+ },
+ {
+  "text": "a",
+  "startMs": 2080,
+  "endMs": 2280
+ },
+ {
+  "text": "day.",
+  "startMs": 2280,
+  "endMs": 2720
+ },
+ {
+  "text": "That's",
+  "startMs": 2720,
+  "endMs": 3040
+ },
+ {
+  "text": "almost",
+  "startMs": 3040,
+  "endMs": 3280
+ },
+ {
+  "text": "six",
+  "startMs": 3280,
+  "endMs": 3600
+ },
+ {
+  "text": "million",
+  "startMs": 3600,
+  "endMs": 4000
+ },
+ {
+  "text": "a",
+  "startMs": 4000,
+  "endMs": 4160
+ },
+ {
+  "text": "year.",
+  "startMs": 4160,
+  "endMs": 4800
+ },
+ {
+  "text": "How",
+  "startMs": 4800,
+  "endMs": 4960
+ },
+ {
+  "text": "many",
+  "startMs": 4960,
+  "endMs": 5120
+ },
+ {
+  "text": "did",
+  "startMs": 5120,
+  "endMs": 5240
+ },
+ {
+  "text": "you",
+  "startMs": 5240,
+  "endMs": 5360
+ },
+ {
+  "text": "practice?",
+  "startMs": 5360,
+  "endMs": 6480
+ },
+ {
+  "text": "Zero.",
+  "startMs": 6480,
+  "endMs": 7360
+ },
+ {
+  "text": "Athletes",
+  "startMs": 7360,
+  "endMs": 7920
+ },
+ {
+  "text": "train.",
+  "startMs": 7920,
+  "endMs": 8640
+ },
+ {
+  "text": "Musicians",
+  "startMs": 8640,
+  "endMs": 9200
+ },
+ {
+  "text": "rehearse.",
+  "startMs": 9200,
+  "endMs": 10160
+ },
+ {
+  "text": "You?",
+  "startMs": 10160,
+  "endMs": 10800
+ },
+ {
+  "text": "You",
+  "startMs": 10800,
+  "endMs": 10960
+ },
+ {
+  "text": "just",
+  "startMs": 10960,
+  "endMs": 11200
+ },
+ {
+  "text": "wing",
+  "startMs": 11200,
+  "endMs": 11440
+ },
+ {
+  "text": "it.",
+  "startMs": 11440,
+  "endMs": 12000
+ },
+ {
+  "text": "Every",
+  "startMs": 12000,
+  "endMs": 12320
+ },
+ {
+  "text": "meeting.",
+  "startMs": 12320,
+  "endMs": 13000
+ },
+ {
+  "text": "Every",
+  "startMs": 13000,
+  "endMs": 13200
+ },
+ {
+  "text": "interview.",
+  "startMs": 13200,
+  "endMs": 13960
+ },
+ {
+  "text": "Every",
+  "startMs": 13960,
+  "endMs": 14160
+ },
+ {
+  "text": "toast.",
+  "startMs": 14160,
+  "endMs": 15040
+ },
+ {
+  "text": "So",
+  "startMs": 15040,
+  "endMs": 15360
+ },
+ {
+  "text": "practice",
+  "startMs": 15360,
+  "endMs": 15680
+ },
+ {
+  "text": "one",
+  "startMs": 15680,
+  "endMs": 15840
+ },
+ {
+  "text": "minute",
+  "startMs": 15840,
+  "endMs": 16080
+ },
+ {
+  "text": "a",
+  "startMs": 16080,
+  "endMs": 16280
+ },
+ {
+  "text": "day.",
+  "startMs": 16280,
+  "endMs": 17000
+ },
+ {
+  "text": "Speak.",
+  "startMs": 17000,
+  "endMs": 17680
+ },
+ {
+  "text": "Fix",
+  "startMs": 17680,
+  "endMs": 17920
+ },
+ {
+  "text": "one",
+  "startMs": 17920,
+  "endMs": 18160
+ },
+ {
+  "text": "thing.",
+  "startMs": 18160,
+  "endMs": 18800
+ },
+ {
+  "text": "Go",
+  "startMs": 18800,
+  "endMs": 18960
+ },
+ {
+  "text": "again.",
+  "startMs": 18960,
+  "endMs": 19900
+ }
+]

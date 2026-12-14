@@ -9,6 +9,7 @@ import {HUSS_FAST_DURATION, HussRealFast} from './huss/HussRealFast';
 import {HUSS_TURBO_DURATION, HussRealTurbo} from './huss/HussRealTurbo';
 import {AnswerFirst, EDU_FPS, answerFirstDuration} from './edu/AnswerFirst';
 import {ArtfulDodge, DODGE_FPS, dodgeDuration} from './dodge/ArtfulDodge';
+import {SixteenThousand, WORDS_FPS, wordsDuration} from './words/SixteenThousand';
 import {DAILY_FPS, DailyDebate, dailyDebateDefaults, dailyDuration} from './daily/DailyDebate';
 
 export const RemotionRoot: React.FC = () => {
@@ -75,6 +76,10 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Edu-AnswerFirst-VoiceOnly" component={AnswerFirst} durationInFrames={answerFirstDuration} fps={EDU_FPS} width={1080} height={1920} defaultProps={{withMusic: false}} />
               <Composition id="Edu-ArtfulDodge" component={ArtfulDodge} durationInFrames={dodgeDuration} fps={DODGE_FPS} width={1080} height={1920} defaultProps={{withMusic: true}} />
         <Composition id="Edu-ArtfulDodge-VoiceOnly" component={ArtfulDodge} durationInFrames={dodgeDuration} fps={DODGE_FPS} width={1080} height={1920} defaultProps={{withMusic: false}} />
+      </Folder>
+      <Folder name="Ads">
+        <Composition id="Ad-SixteenThousand" component={SixteenThousand} durationInFrames={wordsDuration} fps={WORDS_FPS} width={1080} height={1920} defaultProps={{withMusic: true}} />
+        <Composition id="Ad-SixteenThousand-VoiceOnly" component={SixteenThousand} durationInFrames={wordsDuration} fps={WORDS_FPS} width={1080} height={1920} defaultProps={{withMusic: false}} />
       </Folder>
       <Folder name="Daily">
         <Composition
